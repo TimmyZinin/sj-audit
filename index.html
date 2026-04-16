@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SuperJob аудит 24ч — 2026-04-16</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #f4efe6;
+    --ink: #1a1614;
+    --accent: #8a2e2e;
+    --muted: #6b5f55;
+    --card: #ffffff;
+    --rule: #d9cfc2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    font-feature-settings: "ss01", "cv11";
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 48px 24px; }
+  header { border-bottom: 2px solid var(--ink); padding-bottom: 24px; margin-bottom: 40px; }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    margin: 0 0 12px;
+    line-height: 1;
+  }
+  .subtitle { font-size: 18px; color: var(--muted); max-width: 700px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 32px 0; }
+  .stat { background: var(--card); border: 1px solid var(--rule); padding: 20px; }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .stat-value { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; }
+  .stat-hint { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  h2 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 48px 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .chart-card { background: var(--card); border: 1px solid var(--rule); padding: 32px; margin: 24px 0; }
+  .chart-box { max-width: 700px; margin: 0 auto; }
+  .priority-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    padding: 4px 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  .priority-item {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    padding: 20px 24px;
+    margin-bottom: 12px;
+  }
+  .priority-item h3 { margin: 0 0 6px; font-size: 18px; font-weight: 700; }
+  .priority-item .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .priority-item .note { font-size: 15px; color: var(--ink); }
+  table { width: 100%; border-collapse: collapse; background: var(--card); font-size: 14px; }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--rule); }
+  th {
+    background: var(--ink); color: var(--bg);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  td.num { font-family: 'JetBrains Mono', monospace; text-align: right; }
+  tr:hover td { background: var(--bg); }
+  .footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .method {
+    background: var(--card);
+    border-left: 4px solid var(--accent);
+    padding: 16px 20px;
+    font-size: 14px;
+    color: var(--muted);
+    margin: 16px 0;
+  }
+  .method code { font-family: 'JetBrains Mono', monospace; color: var(--ink); background: var(--bg); padding: 2px 6px; }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="eyebrow">SuperJob API audit · 2026-04-16</div>
+  <h1>Аудит вакансий за 24 часа.</h1>
+  <p class="subtitle">Общий обзор потока вакансий по 31 вертикали и приоритизация для автоматизированного lead-gen под услугу AI-автоматизации.</p>
+</header>
+
+<section class="stats">
+  <div class="stat">
+    <div class="stat-label">Всего вакансий</div>
+    <div class="stat-value">134,066</div>
+    <div class="stat-hint">опубликовано за последние 24ч</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Вертикалей активных</div>
+    <div class="stat-value">30</div>
+    <div class="stat-hint">из 31 в каталоге SJ</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Топ-вертикаль</div>
+    <div class="stat-value" style="font-size:22px">Продажи</div>
+    <div class="stat-hint">49,827 вакансий · 37.2% от всего</div>
+  </div>
+  <div class="stat">
+    <div class="stat-label">Приоритет #1 ICP</div>
+    <div class="stat-value" style="font-size:22px">Маркетинг</div>
+    <div class="stat-hint">auto-fit × icp-fit × log(volume) = <b>24.7</b></div>
+  </div>
+</section>
+
+<h2>Распределение объёма — top-10 + прочие</h2>
+<div class="chart-card"><div class="chart-box"><canvas id="pie"></canvas></div></div>
+
+<h2>Приоритет для lead-gen — top-12</h2>
+<div class="method">
+Формула: <code>priority = log10(volume + 1) × auto_fit × icp_fit × 10</code>. <code>auto_fit</code> — как хорошо AI-агенты закрывают роли в вертикали. <code>icp_fit</code> — вероятность конвертации в платящего клиента под услугу «собираю AI-систему вместо найма».
+</div>
+<div class="chart-card"><div class="chart-box" style="max-width:900px"><canvas id="bars"></canvas></div></div>
+
+<h2>Топ-8 приоритетов — подробный разбор</h2>
+
+<div class="priority-item">
+  <h3><span class="priority-badge">#1</span>Продажи</h3>
+  <div class="meta">priority = 31.94 · volume 24h = 49,827 · auto_fit = 0.85 · icp_fit = 0.8</div>
+  <div class="note">Огромный объём, BDR/outbound легко автоматизируется</div>
+</div>
+<div class="priority-item">
+  <h3><span class="priority-badge">#2</span>Маркетинг, реклама, PR</h3>
+  <div class="meta">priority = 24.72 · volume 24h = 548 · auto_fit = 0.95 · icp_fit = 0.95</div>
+  <div class="note">ОСНОВНОЙ ФИТ: маркетинг/реклама/PR</div>
+</div>
+<div class="priority-item">
+  <h3><span class="priority-badge">#3</span>Топ-персонал</h3>
+  <div class="meta">priority = 24.48 · volume 24h = 13,010 · auto_fit = 0.7 · icp_fit = 0.85</div>
+  <div class="note">Executive hiring — high budget, decision-makers</div>
+</div>
+<div class="priority-item">
+  <h3><span class="priority-badge">#4</span>IT, Интернет, связь, телеком</h3>
+  <div class="meta">priority = 22.19 · volume 24h = 393 · auto_fit = 0.9 · icp_fit = 0.95</div>
+  <div class="note">Tech-savvy buyers, early AI adopters, easy close</div>
+</div>
+<div class="priority-item">
+  <h3><span class="priority-badge">#5</span>Дизайн</h3>
+  <div class="meta">priority = 16.87 · volume 24h = 120 · auto_fit = 0.9 · icp_fit = 0.9</div>
+  <div class="note">Direct fit — AI генерит визуалы массово</div>
+</div>
+<div class="priority-item">
+  <h3><span class="priority-badge">#6</span>Кадры, управление персоналом</h3>
+  <div class="meta">priority = 15.50 · volume 24h = 263 · auto_fit = 0.8 · icp_fit = 0.8</div>
+  <div class="note">HR-автоматизация — большой рынок, recruiting agents</div>
+</div>
+<div class="priority-item">
+  <h3><span class="priority-badge">#7</span>Бухгалтерия, финансы, аудит</h3>
+  <div class="meta">priority = 11.94 · volume 24h = 965 · auto_fit = 0.8 · icp_fit = 0.5</div>
+  <div class="note">Доминирует 1С и профильный SaaS — сложно войти</div>
+</div>
+<div class="priority-item">
+  <h3><span class="priority-badge">#8</span>СМИ, издательства</h3>
+  <div class="meta">priority = 10.27 · volume 24h = 21 · auto_fit = 0.9 · icp_fit = 0.85</div>
+  <div class="note">Прямой фит: редактуры, copywriting</div>
+</div>
+<h2>Полная таблица по всем 31 вертикали</h2>
+<table>
+  <thead><tr><th>#</th><th>Вертикаль</th><th>Вакансий 24ч</th><th>Auto-fit</th><th>ICP-fit</th><th>Priority</th></tr></thead>
+  <tbody>
+<tr><td class='num'>1</td><td>Продажи</td><td class='num'>49,827</td><td class='num'>0.85</td><td class='num'>0.8</td><td class='num'><b>31.94</b></td></tr>
+<tr><td class='num'>2</td><td>Маркетинг, реклама, PR</td><td class='num'>548</td><td class='num'>0.95</td><td class='num'>0.95</td><td class='num'><b>24.72</b></td></tr>
+<tr><td class='num'>3</td><td>Топ-персонал</td><td class='num'>13,010</td><td class='num'>0.7</td><td class='num'>0.85</td><td class='num'><b>24.48</b></td></tr>
+<tr><td class='num'>4</td><td>IT, Интернет, связь, телеком</td><td class='num'>393</td><td class='num'>0.9</td><td class='num'>0.95</td><td class='num'><b>22.19</b></td></tr>
+<tr><td class='num'>5</td><td>Дизайн</td><td class='num'>120</td><td class='num'>0.9</td><td class='num'>0.9</td><td class='num'><b>16.87</b></td></tr>
+<tr><td class='num'>6</td><td>Кадры, управление персоналом</td><td class='num'>263</td><td class='num'>0.8</td><td class='num'>0.8</td><td class='num'><b>15.50</b></td></tr>
+<tr><td class='num'>7</td><td>Бухгалтерия, финансы, аудит</td><td class='num'>965</td><td class='num'>0.8</td><td class='num'>0.5</td><td class='num'><b>11.94</b></td></tr>
+<tr><td class='num'>8</td><td>СМИ, издательства</td><td class='num'>21</td><td class='num'>0.9</td><td class='num'>0.85</td><td class='num'><b>10.27</b></td></tr>
+<tr><td class='num'>9</td><td>Банки, инвестиции, лизинг</td><td class='num'>55</td><td class='num'>0.7</td><td class='num'>0.8</td><td class='num'><b>9.79</b></td></tr>
+<tr><td class='num'>10</td><td>Консалтинг, стратегическое развитие</td><td class='num'>20</td><td class='num'>0.8</td><td class='num'>0.9</td><td class='num'><b>9.52</b></td></tr>
+<tr><td class='num'>11</td><td>Наука, образование, повышение квалификации</td><td class='num'>154</td><td class='num'>0.7</td><td class='num'>0.6</td><td class='num'><b>9.20</b></td></tr>
+<tr><td class='num'>12</td><td>Промышленность, производство</td><td class='num'>8,537</td><td class='num'>0.5</td><td class='num'>0.4</td><td class='num'><b>7.86</b></td></tr>
+<tr><td class='num'>13</td><td>Страхование</td><td class='num'>159</td><td class='num'>0.7</td><td class='num'>0.5</td><td class='num'><b>7.71</b></td></tr>
+<tr><td class='num'>14</td><td>Закупки, снабжение</td><td class='num'>102</td><td class='num'>0.7</td><td class='num'>0.5</td><td class='num'><b>7.04</b></td></tr>
+<tr><td class='num'>15</td><td>Строительство, проектирование, недвижимость</td><td class='num'>3,135</td><td class='num'>0.4</td><td class='num'>0.4</td><td class='num'><b>5.59</b></td></tr>
+<tr><td class='num'>16</td><td>Административная работа, секретариат, АХО</td><td class='num'>1,002</td><td class='num'>0.6</td><td class='num'>0.3</td><td class='num'><b>5.40</b></td></tr>
+<tr><td class='num'>17</td><td>Юриспруденция</td><td class='num'>56</td><td class='num'>0.6</td><td class='num'>0.5</td><td class='num'><b>5.27</b></td></tr>
+<tr><td class='num'>18</td><td>Туризм, гостиницы, общественное питание</td><td class='num'>8,281</td><td class='num'>0.4</td><td class='num'>0.3</td><td class='num'><b>4.70</b></td></tr>
+<tr><td class='num'>19</td><td>Медицина, фармацевтика, ветеринария</td><td class='num'>2,068</td><td class='num'>0.4</td><td class='num'>0.3</td><td class='num'><b>3.98</b></td></tr>
+<tr><td class='num'>20</td><td>Транспорт, логистика, ВЭД</td><td class='num'>3,490</td><td class='num'>0.3</td><td class='num'>0.3</td><td class='num'><b>3.19</b></td></tr>
+<tr><td class='num'>21</td><td>Услуги, ремонт, сервисное обслуживание</td><td class='num'>1,036</td><td class='num'>0.3</td><td class='num'>0.3</td><td class='num'><b>2.71</b></td></tr>
+<tr><td class='num'>22</td><td>Спорт, фитнес, салоны красоты, SPA</td><td class='num'>59</td><td class='num'>0.5</td><td class='num'>0.3</td><td class='num'><b>2.67</b></td></tr>
+<tr><td class='num'>23</td><td>Искусство, культура, развлечения</td><td class='num'>46</td><td class='num'>0.4</td><td class='num'>0.3</td><td class='num'><b>2.01</b></td></tr>
+<tr><td class='num'>24</td><td>Сырье</td><td class='num'>121</td><td class='num'>0.3</td><td class='num'>0.3</td><td class='num'><b>1.88</b></td></tr>
+<tr><td class='num'>25</td><td>Безопасность, службы охраны</td><td class='num'>177</td><td class='num'>0.3</td><td class='num'>0.2</td><td class='num'><b>1.35</b></td></tr>
+<tr><td class='num'>26</td><td>Сельское хозяйство</td><td class='num'>53</td><td class='num'>0.3</td><td class='num'>0.2</td><td class='num'><b>1.04</b></td></tr>
+<tr><td class='num'>27</td><td>Службы доставки</td><td class='num'>5,271</td><td class='num'>0.2</td><td class='num'>0.1</td><td class='num'><b>0.74</b></td></tr>
+<tr><td class='num'>28</td><td>Государственная служба</td><td class='num'>26,944</td><td class='num'>0.2</td><td class='num'>0.05</td><td class='num'><b>0.44</b></td></tr>
+<tr><td class='num'>29</td><td>Рабочий персонал</td><td class='num'>8,129</td><td class='num'>0.1</td><td class='num'>0.0</td><td class='num'><b>0.00</b></td></tr>
+<tr><td class='num'>30</td><td>Домашний персонал</td><td class='num'>24</td><td class='num'>0.1</td><td class='num'>0.0</td><td class='num'><b>0.00</b></td></tr>
+<tr><td class='num'>31</td><td>Некоммерческие организации, волонтерство</td><td class='num'>0</td><td class='num'>0.0</td><td class='num'>0.0</td><td class='num'><b>0.00</b></td></tr>
+<tr><td class='num'>32</td><td>Обмен персоналом</td><td class='num'>0</td><td class='num'>0.0</td><td class='num'>0.0</td><td class='num'><b>0.00</b></td></tr>
+
+  </tbody>
+</table>
+
+<div class="footer">
+  Источник: SuperJob API · GET /catalogues/ + GET /vacancies/?catalogues={key}&period=1<br>
+  Генерация: automated by <code>sj_audit_24h.py</code> · данные снэпшот на 2026-04-16T07:31:26.652248+00:00
+</div>
+
+</div>
+
+<script>
+const pieLabels = ["Продажи", "Государственная служба", "Топ-персонал", "Промышленность, производство", "Туризм, гостиницы, общественное питание", "Рабочий персонал", "Службы доставки", "Транспорт, логистика, ВЭД", "Строительство, проектирование, недвижимость", "Медицина, фармацевтика, ветеринария", "Прочие вертикали"];
+const pieValues = [49827, 26944, 13010, 8537, 8281, 8129, 5271, 3490, 3135, 2068, 5374];
+const priLabels = ["Продажи", "Маркетинг, реклама, PR", "Топ-персонал", "IT, Интернет, связь, телеком", "Дизайн", "Кадры, управление персоналом", "Бухгалтерия, финансы, аудит", "СМИ, издательства", "Банки, инвестиции, лизинг", "Консалтинг, стратегическое развитие", "Наука, образование, повышение квалификации", "Промышленность, производство"];
+const priValues = [31.94, 24.72, 24.48, 22.19, 16.87, 15.5, 11.94, 10.27, 9.79, 9.52, 9.2, 7.86];
+
+const palette = ['#8a2e2e', '#c06060', '#e8a458', '#d4c054', '#6a8d4e', '#3d7a7a', '#4a6fa5', '#6b4e8a', '#a04e7a', '#7a5a3e', '#b0a598'];
+
+new Chart(document.getElementById('pie').getContext('2d'), {
+  type: 'doughnut',
+  data: { labels: pieLabels, datasets: [{ data: pieValues, backgroundColor: palette, borderColor: '#f4efe6', borderWidth: 2 }] },
+  options: {
+    plugins: {
+      legend: { position: 'right', labels: { font: { family: 'Inter', size: 13 }, padding: 8, boxWidth: 14 } },
+      tooltip: { callbacks: { label: (ctx) => {
+        const total = ctx.dataset.data.reduce((a,b)=>a+b,0);
+        const pct = (ctx.parsed/total*100).toFixed(1);
+        return `${ctx.label}: ${ctx.parsed.toLocaleString('ru-RU')} (${pct}%)`;
+      }}},
+    },
+  }
+});
+
+new Chart(document.getElementById('bars').getContext('2d'), {
+  type: 'bar',
+  data: { labels: priLabels, datasets: [{ label: 'Priority score', data: priValues, backgroundColor: '#8a2e2e' }] },
+  options: {
+    indexAxis: 'y',
+    plugins: { legend: { display: false } },
+    scales: { x: { grid: { color: '#d9cfc2' } }, y: { grid: { display: false } } }
+  }
+});
+</script>
+</body>
+</html>
